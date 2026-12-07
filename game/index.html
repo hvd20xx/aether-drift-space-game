@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Drift — Deep Space &amp; Surface Expedition</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="space-canvas" width="1280" height="720"></canvas>
+
+    <header id="top-hud">
+      <div class="brand-cluster">
+        <div class="ship-badge">AEV-07 <span>KEPLER-PATH</span></div>
+        <div class="sector-readout">
+          <span class="label">SECTOR</span>
+          <strong id="sector-name">VEIL OF CYGNUS</strong>
+          <span id="mode-pill" class="pill pill-orbit">ORBITAL FLIGHT</span>
+        </div>
+      </div>
+
+      <div id="resource-bar">
+        <div class="res-item" data-kind="fuel">
+          <div class="res-head"><span>FUEL</span><strong id="val-fuel">86%</strong></div>
+          <div class="bar-track"><div id="bar-fuel" class="bar-fill fuel"></div></div>
+        </div>
+        <div class="res-item" data-kind="hull">
+          <div class="res-head"><span>HULL</span><strong id="val-hull">100%</strong></div>
+          <div class="bar-track"><div id="bar-hull" class="bar-fill hull"></div></div>
+        </div>
+        <div class="res-item" data-kind="energy">
+          <div class="res-head"><span>ENERGY</span><strong id="val-energy">92%</strong></div>
+          <div class="bar-track"><div id="bar-energy" class="bar-fill energy"></div></div>
+        </div>
+        <div class="res-counter">
+          <span class="label">XENOCRYSTALS</span>
+          <strong id="val-crystals">14</strong>
+        </div>
+        <div class="res-counter">
+          <span class="label">SURVEYED</span>
+          <strong id="val-surveyed">2 / 8</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-map" class="hud-btn" title="Sector Star Chart (M)">MAP [M]</button>
+        <button id="btn-upgrades" class="hud-btn" title="Ship &amp; Rover Upgrades (U)">UPGRADES [U]</button>
+        <button id="btn-audio" class="hud-btn" title="Toggle Synth Audio (V)">SFX ON</button>
+      </div>
+    </header>
+
+    <aside id="left-panel" class="glass-panel">
+      <div class="panel-title">TARGET TELEMETRY</div>
+      <div id="target-card">
+        <div id="target-name" class="target-title">AURELIA PRIME</div>
+        <div id="target-type" class="target-sub">Ringed Super-Jovian &bull; Rich Helium-3</div>
+        <div class="telemetry-grid">
+          <div><span class="label">DIST</span><strong id="target-dist">420 km</strong></div>
+          <div><span class="label">STATUS</span><strong id="target-status">UNSCANNED</strong></div>
+          <div><span class="label">HAZARD</span><strong id="target-hazard">RAD BELT</strong></div>
+          <div><span class="label">YIELD</span><strong id="target-yield">+6 CRYSTALS</strong></div>
+        </div>
+        <div id="target-actions" class="action-row">
+          <button id="btn-scan" class="act-btn primary">SCAN [E]</button>
+          <button id="btn-land" class="act-btn accent">DEPLOY ROVER [L]</button>
+        </div>
+      </div>
+
+      <div class="panel-title radar-title">SECTOR RADAR</div>
+      <canvas id="minimap-canvas" width="216" height="148"></canvas>
+    </aside>
+
+    <aside id="right-panel" class="glass-panel">
+      <div class="panel-title">EXPEDITION LOG <span id="log-count" class="badge">4</span></div>
+      <ul id="discovery-log"></ul>
+    </aside>
+
+    <footer id="bottom-controls">
+      <div id="controls-hint">
+        <span><kbd>W A S D</kbd> / <kbd>Arrows</kbd> Thrust</span>
+        <span><kbd>Shift</kbd> Afterburner</span>
+        <span><kbd>E</kbd> Scan / Harvest</span>
+        <span><kbd>L</kbd> Land Rover / Orbit</span>
+        <span><kbd>Click</kbd> Select &amp; Autopilot</span>
+      </div>
+      <div id="jump-banner" class="hidden">
+        <span>WARP GATE CHARGED — PRESS <kbd>J</kbd> TO JUMP TO OUTER RIM</span>
+      </div>
+    </footer>
+
+    <div id="modal-overlay" class="hidden">
+      <div id="modal-card" class="glass-panel">
+        <div class="modal-head">
+          <h2 id="modal-title">SECTOR STAR CHART</h2>
+          <button id="modal-close" class="hud-btn">CLOSE [ESC]</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game-app.js"></script>
+</body>
+</html>
